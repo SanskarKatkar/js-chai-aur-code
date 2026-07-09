@@ -1,36 +1,51 @@
-const mysmb=Symbol("mykey")
-const person={
-    [mysmb]:"mykey",
+// const s=Symbol("key");
+// const username={
+//     name:"sam",
+//     [s]:"key",
+//     age:21,
+//     education:["shs","sr Dhruva","sru"],
+//     native:{
+//         city:"satara",
+//         village:"kukudwad"
+//     }
+// }
+// username.greeting=function(){
+//     console.log(`hello ${this.name}`)
+// }
+// console.log(username)
+// console.log(username.education[0])
+// console.log(username.native.village)
+// console.log(typeof s)
+// console.log(username.greeting())
+
+const s=Symbol("key");
+const username={
     name:"sam",
-    age:18,
-    stays:"warangal",
-    native:"maharastra",
-    studying:"yes",
-    favfood:["idli","dosa","vada"],
-    personalinfo:{
-        mothername:"suvarna",
-        fathername:"anil"
-    },
-    "married":"no"
-}
-console.log(person)
-console.log(person.personalinfo)//here we can access property of an object if key not in double quotes
-person.gender="male"//added a property
-// console.log(person)
-// person["favcric"]="rohitsharma"
-// console.log(person)
-// console.log(person.favcric)
-// console.log(person.married)
-// console.log(typeof mysmb)
-person.city=function(){
-    return{
-    name:"satara",
-    dist:"satara"
+    [s]:"key",
+    age:21,
+    education:["shs","sr Dhruva","sru"],
+    native:{
+        city:"satara",
+        village:"kukudwad"
     }
 }
-console.log(person.city())
-person.fullname=function name(){
-        console.log(`katkar ${this.name}`)
+username.greeting=function(){
+    console.log(`hello ${this.name}`)
 }
-console.log(person.fullname())
-console.log(person)
+
+const obj2={
+    favouritefood:"paneer biryani",
+    nationality:"indian"
+}
+
+const newobject=Object.assign({},username,obj2)
+const newobject2={...username,...obj2}
+console.log(newobject)
+console.log(newobject2)
+console.log(Object.keys(username))
+console.log(Object.values(username))
+console.log(Object.entries(username))
+console.log(Object.hasOwn(username,"native"))
+console.log("native" in username)
+console.log(Object.getOwnPropertyNames(username))
+

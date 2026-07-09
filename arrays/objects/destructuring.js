@@ -1,21 +1,17 @@
-const arr=[1,2,3,4,5,6]
-const [a,,,,,b]=arr
-console.log(a,b)
-const [r,e,c,,,,d=10]=arr
-console.log(r,e,c,d)
+const fruits=['apple', 'banana', 'cherry', 'date'];
+// const [a,b,...rest]=fruits
+// console.log(a,b,rest)
 
-const car={
-    name:"bmw",
-model:"x5",
-color:"black",
-engine:"v8",
-price:1000000,
-owner:{
-    Name:"sam",
-    age:18,
-    native:"maharastra"
+
+const cars=['swift','bmw','benz']
+const [a,newcar='gwagon']=cars
+console.log(a,newcar)
+
+const user={
+    name:'ram',
+    city:'karad',
+    business:'gold and silver'
 }
-}
-const {name: Myname,model,owner :{Name,age,native}}=car
-console.log(Myname,Name,age,native)
-console.log(car.owner)
+
+const {name:n,city:c,business:b}=user
+console.log(n,c,b)
